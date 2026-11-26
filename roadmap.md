@@ -1,0 +1,19 @@
+- [x] Apply homepage copy document wording across the site
+- [x] Apply real phone, WhatsApp, email, Mira Road East location, and provisional working hours everywhere contact placeholders appear
+- [x] Save contact-form enquiries privately while retaining WhatsApp and confirming successful saves
+- [x] Verify successful submission, invalid-answer handling, and one stored row after double click
+- [x] Add validated duplicate-safe submissions and basic spam protection without changing WhatsApp handoff
+- [x] Grant the owner's account administrator access and verify private management
+- [x] Add private admin management page with server-side administrator checks and signed-out protection
+- [x] Add completed project count of 74 (assumption from supplied total)
+- [x] Set ongoing project count of 6
+- [x] Apply reference crimson-and-black theme and angular typography; feature the supplied bulb video and verify playback
+- [x] Refresh website theme and switch-plate buttons; verify navigation, gallery filters, and mobile video framing
+- [x] Apply supplied rounded-card and navigation references; remove call buttons and verify desktop/mobile
+- [x] Center the navigation bar, drop Testimonials from it, and show the testimonials block on Home, About Us and Services
+
+- [x] Redesign the admin panel (enquiries page)
+- [ ] Email the owner when a new enquiry is saved (blocked: needs a sender email domain)
+- [x] Admin-only demo enquiry preview
+- [x] Redesign the site in the supplied reference style, green and white
+- [x] Rebuild the Contact page in the supplied video style; verify desktop, phone, saved enquiry, and WhatsApp handoff
