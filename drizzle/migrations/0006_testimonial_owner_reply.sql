@@ -1,0 +1,1 @@
+ALTER TABLE public.testimonials ADD COLUMN owner_reply text CHECK (owner_reply IS NULL OR char_length(owner_reply) <= 800), ADD COLUMN reply_published boolean NOT NULL DEFAULT false;

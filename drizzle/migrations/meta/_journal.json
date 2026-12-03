@@ -1,0 +1,55 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1792311102705,
+      "tag": "0000_create_contact_enquiries",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1792311239507,
+      "tag": "0001_secure_enquiry_management",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1792311255075,
+      "tag": "0002_restrict_enquiry_submission_to_verified_server",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1792777020991,
+      "tag": "0003_testimonials_and_work_gallery",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1792777033797,
+      "tag": "0004_work_images_read",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1792948653193,
+      "tag": "0005_testimonials_realtime",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1792948832341,
+      "tag": "0006_testimonial_owner_reply",
+      "breakpoints": true
+    }
+  ]
+}
