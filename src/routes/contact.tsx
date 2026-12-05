@@ -32,6 +32,32 @@ import { SiteLayout } from "@/components/SiteLayout";
 import { FaqSection } from "@/components/Sections";
 import { SITE } from "@/lib/site";
 
+function createEnquiryId() {
+  const webCrypto = globalThis.crypto;
+  if (typeof webCrypto?.randomUUID === "function") return webCrypto.randomUUID();
+
+  const bytes = new Uint8Array(16);
+  let filledWithCrypto = false;
+  try {
+    if (typeof webCrypto?.getRandomValues === "function") {
+      webCrypto.getRandomValues(bytes);
+      filledWithCrypto = true;
+    }
+  } catch {
+    // Fall back to random values for non-secure local HTTP origins.
+  }
+  if (!filledWithCrypto) {
+    for (let index = 0; index < bytes.length; index += 1) {
+      bytes[index] = Math.floor(Math.random() * 256);
+    }
+  }
+
+  bytes[6] = (bytes[6]! & 0x0f) | 0x40;
+  bytes[8] = (bytes[8]! & 0x3f) | 0x80;
+  const hex = Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
+  return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
+}
+
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
@@ -98,38 +124,51 @@ function Contact() {
     const [a, , b] = activeChallenge.question.split(" ");
     const answer = String(Number(a) + Number(b));
 
-    const web3FormsPromise = submitWeb3Form(
-      formElement,
-      `New Electrical Enquiry from ${r.data.name} — S.N Enterprises`,
-    );
     setPending(true);
     try {
-      const id = (submissionId.current ??= crypto.randomUUID());
+      const id = (submissionId.current ??= createEnquiryId());
 
-      const supabasePromise = save({
+      const result = await save({
         data: {
           ...r.data,
           id,
           website,
+          challengeId: activeChallenge.id,
           challenge: activeChallenge.token,
           answer,
         },
-      }).catch(() => ({ ok: false, error: "Supabase unavailable" }));
+      }).catch(() => ({
+        ok: false,
+        error: "We couldn't reach the enquiry service. Please try again shortly.",
+      }));
 
-      const [web3Outcome, supabaseOutcome] = await Promise.allSettled([
-        web3FormsPromise,
-        supabasePromise,
-      ]);
-      const web3Ok = web3Outcome.status === "fulfilled" && web3Outcome.value.ok;
-      const supabaseOk = supabaseOutcome.status === "fulfilled" && supabaseOutcome.value.ok;
+      const notification =
+        "emailNotification" in result ? result.emailNotification : undefined;
+      const useWeb3Fallback = !result.ok || notification === "not_configured";
+      const notificationFailed = notification === "failed";
+      const notificationNotConfigured = notification === "not_configured";
+      const web3Result = useWeb3Fallback
+        ? await submitWeb3Form(
+            formElement,
+            `New Electrical Enquiry from ${r.data.name} — S.N Enterprises`,
+          ).catch(() => ({ ok: false, message: "Email notification could not be sent." }))
+        : null;
 
-      if (!web3Ok && !supabaseOk) {
-        const reason =
-          web3Outcome.status === "fulfilled" && web3Outcome.value.message
-            ? web3Outcome.value.message
-            : "Something went wrong. Please try again.";
-        setError(reason);
+      if ((!result.ok && !web3Result?.ok) || notificationFailed) {
+        setError(
+          web3Result?.message ??
+            result.error ??
+            "Your enquiry was saved, but the email notification could not be sent. Please contact us by phone or email.",
+        );
         // Refresh challenge for the next attempt
+        fetchChallenge().then(setChallenge).catch(() => {});
+        return;
+      }
+
+      if (notificationNotConfigured && !web3Result?.ok) {
+        setError(
+          "Your enquiry was saved, but email notification is not configured. Please contact us by phone or email.",
+        );
         fetchChallenge().then(setChallenge).catch(() => {});
         return;
       }
@@ -185,7 +224,6 @@ function Contact() {
           className="form-panel flex flex-col p-4 sm:p-6 md:p-10"
         >
           <input type="hidden" name="access_key" value={WEB3FORMS_ACCESS_KEY} />
-
           <div className="mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-border pb-5">
             <Link
               to="/"

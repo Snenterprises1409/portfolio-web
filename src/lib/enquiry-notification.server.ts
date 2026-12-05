@@ -1,4 +1,5 @@
 import type { Enquiry } from "./enquiry-schema";
+import { Resend } from "resend";
 import { SITE } from "./site";
 
 export type EnquiryNotificationStatus = "sent" | "not_configured" | "failed";
@@ -21,6 +22,7 @@ export async function sendEnquiryNotification(id: string, enquiry: Enquiry): Pro
     "A new website enquiry was submitted.",
     "",
     `Name: ${sanitize(enquiry.name)}`,
+    `Email: ${sanitize(enquiry.email || "Not provided")}`,
     `Phone: ${enquiry.phone}`,
     `Type of work: ${enquiry.type}`,
     `Area: ${sanitize(enquiry.location || "Not provided")}`,
@@ -32,25 +34,23 @@ export async function sendEnquiryNotification(id: string, enquiry: Enquiry): Pro
   ].join("\n");
 
   try {
-    const response = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        "Content-Type": "application/json",
-        "Idempotency-Key": `contact-enquiry/${id}`,
-      },
-      body: JSON.stringify({
+    const resend = new Resend(apiKey);
+    const { data, error } = await resend.emails.send(
+      {
         from,
         to: [to],
         subject: "New website enquiry — S.N Enterprises",
         text,
-      }),
-    });
+        ...(enquiry.email ? { replyTo: enquiry.email } : {}),
+      },
+      { idempotencyKey: `contact-enquiry/${id}` },
+    );
 
-    if (!response.ok) {
-      console.error(`[Email] Enquiry notification failed with status ${response.status}.`);
+    if (error) {
+      console.error("[Email] Enquiry notification failed.", { errorName: error.name });
       return "failed";
     }
+    if (data?.id) console.info("[Email] Enquiry notification accepted by Resend.", { emailId: data.id });
     return "sent";
   } catch {
     console.error("[Email] Enquiry notification could not be sent.");

@@ -4,7 +4,7 @@ import type React from "react";
 import { createPortal } from "react-dom";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowLeft, ArrowRight, ArrowUpRight, BadgeCheck, Check, Quote, Star } from "lucide-react";
-import snLogo from "@/assets/sn-enterprises-logo.png";
+import snAnimatedLogo from "@/assets/sn-animated-logo.svg";
 import enrichLogoTape from "@/assets/projects/enrich-salon/enrich-brand-logo-tape.png";
 import sanjarLogo from "@/assets/projects/one-world-by-sanjar/sanjar-group-logo.jpg";
 import {
@@ -121,13 +121,13 @@ export function SectionTitle({
 export function AboutSection() {
   return (
     <section className="mx-auto grid max-w-7xl items-center gap-12 px-4 py-24 md:grid-cols-2">
-      <div className="grid aspect-[4/3] place-items-center rounded-lg border border-border bg-secondary/30 p-8">
+      <div className="grid aspect-[4/3] place-items-center rounded-lg p-8">
         <img
-          src={snLogo}
-          alt="S.N Enterprises logo"
+          src={snAnimatedLogo}
+          alt="Animated S.N Enterprises logo"
           loading="lazy"
-          width={742}
-          height={425}
+          width={860}
+          height={520}
           className="w-full max-w-lg object-contain"
         />
       </div>

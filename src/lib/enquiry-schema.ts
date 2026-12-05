@@ -32,6 +32,7 @@ export const submissionSchema = enquirySchema.extend({
     .max(100)
     .refine((value) => value === "", "Please try again"),
   // Human-check challenge fields (mirror submitTestimonial pattern)
+  challengeId: z.string().uuid(),
   challenge: z.string().min(1, "Missing challenge token"),
   answer: z.string().min(1, "Missing challenge answer"),
 });

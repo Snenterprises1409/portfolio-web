@@ -1,21 +1,35 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { ArrowUp, Cookie, Mail, Menu, MessageCircle, Phone, X } from "lucide-react";
+import {
+  ArrowUp,
+  BadgeCheck,
+  BriefcaseBusiness,
+  Cookie,
+  House,
+  Mail,
+  Menu,
+  MessageCircle,
+  Phone,
+  UsersRound,
+  X,
+  Zap,
+} from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 import { serviceAnchor, services } from "@/lib/content";
 import { SITE } from "@/lib/site";
 import { captureUtmFromWindow } from "@/lib/utm";
 import snLogo from "@/assets/sn-enterprises-logo.png";
+import snAnimatedLogo from "@/assets/sn-animated-logo.svg";
 import { Button } from "@/components/ui/button";
 import { SiteMotion } from "@/components/SiteMotion";
 
 const COOKIE_KEY = "sn_cookie_consent";
 
 const nav = [
-  { to: "/", label: "Home" },
-  { to: "/about", label: "About Us" },
-  { to: "/services", label: "Services" },
-  { to: "/projects", label: "Our Work" },
-  { to: "/why-choose-us", label: "Why Choose Us" },
+  { to: "/", label: "Home", icon: House, motion: "home" },
+  { to: "/about", label: "About Us", icon: UsersRound, motion: "about" },
+  { to: "/services", label: "Services", icon: Zap, motion: "services" },
+  { to: "/projects", label: "Our Work", icon: BriefcaseBusiness, motion: "work" },
+  { to: "/why-choose-us", label: "Why Choose Us", icon: BadgeCheck, motion: "why" },
 ] as const;
 
 const quickLinks = [
@@ -24,15 +38,19 @@ const quickLinks = [
   { to: "/testimonials", label: "Reviews" },
 ] as const;
 
-export function Logo() {
+export function Logo({ variant = "default" }: { variant?: "default" | "header" }) {
+  const isHeader = variant === "header";
+
   return (
     <Link to="/" aria-label={`${SITE.name} home`} className="site-brand flex shrink-0 items-center">
       <img
-        src={snLogo}
-        alt="S.N Enterprises logo"
-        width={742}
-        height={425}
-        className="site-brand-mark h-11 w-20 shrink-0 object-contain sm:h-14 sm:w-24"
+        src={isHeader ? snAnimatedLogo : snLogo}
+        alt={isHeader ? "Animated S.N Enterprises logo" : "S.N Enterprises logo"}
+        width={isHeader ? 860 : 742}
+        height={isHeader ? 520 : 425}
+        className={`site-brand-mark shrink-0 object-contain ${
+          isHeader ? "h-14 w-24 sm:h-16 sm:w-28" : "h-11 w-20 sm:h-14 sm:w-24"
+        }`}
       />
     </Link>
   );
@@ -117,27 +135,39 @@ export function SiteLayout({ children, flush = false }: { children: ReactNode; f
         className="site-header fixed inset-x-0 top-0 z-40 px-3 pt-3 sm:px-5 sm:pt-4"
         data-scrolled={scrolled}
       >
-        <div className="site-navbar-shell mx-auto max-w-7xl">
-          <div className="site-navbar-row flex h-16 items-center justify-between gap-2 px-2.5 sm:gap-3 sm:px-5 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:justify-normal lg:gap-5">
-            <Logo />
+        <div className="site-navbar-shell mx-auto max-w-6xl">
+          <div className="site-navbar-row flex h-20 items-center justify-between gap-2 px-2.5 sm:gap-3 sm:px-5 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:justify-normal lg:gap-5">
+            <Logo variant="header" />
             <nav
               aria-label="Main navigation"
               className="site-desktop-nav hidden items-center justify-self-center gap-1 lg:flex"
             >
-              {nav.map((n) => (
-                <Link
-                  key={n.to}
-                  to={n.to}
-                  className="site-nav-link"
-                  activeOptions={{ exact: true }}
-                >
-                  {n.label}
-                </Link>
-              ))}
+              {nav.map((n) => {
+                const Icon = n.icon;
+                return (
+                  <Link
+                    key={n.to}
+                    to={n.to}
+                    className="site-nav-link"
+                    activeOptions={{ exact: true }}
+                  >
+                    <Icon
+                      aria-hidden="true"
+                      className={`site-nav-icon site-nav-icon-${n.motion}`}
+                    />
+                    <span>{n.label}</span>
+                  </Link>
+                );
+              })}
             </nav>
             <div className="flex shrink-0 items-center gap-2 lg:col-start-3 lg:justify-self-end">
               <Button asChild size="sm" className="px-3.5 sm:px-4">
-                <Link to="/contact" onClick={() => setOpen(false)}>
+                <Link
+                  to="/contact"
+                  onClick={() => setOpen(false)}
+                  className="site-enquire-link"
+                >
+                  <MessageCircle aria-hidden="true" className="site-enquire-icon" />
                   Enquire
                 </Link>
               </Button>
@@ -161,17 +191,29 @@ export function SiteLayout({ children, flush = false }: { children: ReactNode; f
               aria-label="Mobile navigation"
               className="site-mobile-nav grid gap-1 px-3 pb-4 pt-2 lg:hidden"
             >
-              {quickLinks.map((n) => (
-                <Link
-                  key={n.to}
-                  to={n.to}
-                  activeOptions={{ exact: true }}
-                  onClick={() => setOpen(false)}
-                  className="site-mobile-nav-link"
-                >
-                  {n.label}
-                </Link>
-              ))}
+              {quickLinks.map((n) => {
+                const Icon = "icon" in n ? n.icon : null;
+                const motion = "motion" in n ? n.motion : null;
+                return (
+                  <Link
+                    key={n.to}
+                    to={n.to}
+                    activeOptions={{ exact: true }}
+                    onClick={() => setOpen(false)}
+                    className="site-mobile-nav-link"
+                  >
+                    <span className="site-mobile-nav-content">
+                      {Icon && (
+                        <Icon
+                          aria-hidden="true"
+                          className={`site-nav-icon ${motion ? `site-nav-icon-${motion}` : ""}`}
+                        />
+                      )}
+                      {n.label}
+                    </span>
+                  </Link>
+                );
+              })}
               <a
                 href={SITE.phoneHref}
                 onClick={() => setOpen(false)}

@@ -14,7 +14,7 @@ export const submitEnquiry = createServerFn({ method: "POST" })
     // NV-1 fix: verify signed human-check challenge before any privileged action
     // (mirrors the pattern enforced in submitTestimonial)
     const { verifyChallenge } = await import("./enquiry-challenge.server");
-    const challengeOk = await verifyChallenge(data.challenge, data.id, data.answer);
+    const challengeOk = await verifyChallenge(data.challenge, data.challengeId, data.answer);
     if (!challengeOk) {
       return { ok: false, error: "Challenge verification failed. Please refresh and try again." };
     }

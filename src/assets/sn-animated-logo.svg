@@ -1,0 +1,304 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="snLogoSvg" viewBox="0 0 860 520" class="animate-active intensity-subtle" style="width:100%;height:auto;overflow:visible;filter:drop-shadow(0 16px 32px rgba(4,28,68,0.08))" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="SN Animated Brand Logo">
+          <style>
+.intensity-hyper { --float-dur: 2.6s; --orbit-dur: 2.3s; --comet-dur: 1.85s; --comet-blue-dur: 2.2s; --sheen-dur: 2.5s; }
+  .intensity-broadcast { --float-dur: 3.8s; --orbit-dur: 3.4s; --comet-dur: 2.7s; --comet-blue-dur: 3.2s; --sheen-dur: 3.5s; }
+  .intensity-subtle { --float-dur: 5.8s; --orbit-dur: 5.4s; --comet-dur: 4.5s; --comet-blue-dur: 5.2s; --sheen-dur: 5.0s; }
+
+  @keyframes stageImpactShake {
+    0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+    15% { transform: translate3d(-5px, 4px, 0) scale(1.018); }
+    35% { transform: translate3d(5px, -3px, 0) scale(0.994); }
+    55% { transform: translate3d(-3px, -2px, 0) scale(1.006); }
+    75% { transform: translate3d(2px, 2px, 0) scale(0.998); }
+  }
+  @keyframes shockwaveRing {
+    0% { opacity: 0; transform: scale(0.45); stroke-width: 14px; }
+    18% { opacity: 0.78; }
+    100% { opacity: 0; transform: scale(1.48); stroke-width: 0.5px; }
+  }
+  @keyframes laserOutlineTrace {
+    0% { stroke-dashoffset: 1650; opacity: 0; }
+    12%, 72% { opacity: 1; }
+    72%, 100% { stroke-dashoffset: 0; }
+    100% { opacity: 0; }
+  }
+  @keyframes letterSnapS {
+    0% { opacity: 0; transform: translate(-54px, 24px) skewX(-12deg) scale(0.84); }
+    58% { opacity: 1; transform: translate(7px, -4px) skewX(2deg) scale(1.045); }
+    80% { transform: translate(-3px, 2px) skewX(-1deg) scale(0.99); }
+    100% { opacity: 1; transform: translate(0, 0) skewX(0deg) scale(1); }
+  }
+  @keyframes letterSnapN {
+    0% { opacity: 0; transform: translate(52px, -22px) skewX(12deg) scale(0.84); }
+    58% { opacity: 1; transform: translate(-6px, 4px) skewX(-2deg) scale(1.045); }
+    80% { transform: translate(3px, -2px) skewX(1deg) scale(0.99); }
+    100% { opacity: 1; transform: translate(0, 0) skewX(0deg) scale(1); }
+  }
+  @keyframes swooshBlueDraw { 0% { stroke-dashoffset: 1050; } 100% { stroke-dashoffset: 0; } }
+  @keyframes swooshOrangeDraw { 0% { stroke-dashoffset: 720; } 100% { stroke-dashoffset: 0; } }
+  @keyframes trailEchoFade {
+    0% { opacity: 0; transform: translate(-18px, 12px) scale(0.96); }
+    35% { opacity: 0.55; }
+    100% { opacity: 0; transform: translate(0, 0) scale(1); }
+  }
+  @keyframes speedLineStreak {
+    0% { stroke-dashoffset: 520; opacity: 0; }
+    25% { opacity: 0.95; }
+    85% { opacity: 0.85; }
+    100% { stroke-dashoffset: -520; opacity: 0; }
+  }
+  @keyframes livingFloatS {
+    0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+    33% { transform: translate3d(-3px, -5px, 0) rotate(-0.55deg); }
+    66% { transform: translate3d(2px, 3px, 0) rotate(0.4deg); }
+  }
+  @keyframes livingFloatN {
+    0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+    33% { transform: translate3d(3px, 4px, 0) rotate(0.5deg); }
+    66% { transform: translate3d(-2px, -4px, 0) rotate(-0.45deg); }
+  }
+  @keyframes livingOrbitBlue {
+    0%, 100% { transform: translate3d(0, 0, 0) scale(1) rotate(0deg); filter: drop-shadow(0 6px 14px rgba(11, 67, 140, 0.14)); }
+    50% { transform: translate3d(-7px, 6px, 0) scale(1.018) rotate(-0.75deg); filter: drop-shadow(0 12px 24px rgba(14, 82, 173, 0.36)); }
+  }
+  @keyframes livingOrbitOrange {
+    0%, 100% { transform: translate3d(0, 0, 0) scale(1) rotate(0deg); filter: drop-shadow(0 4px 12px rgba(245, 130, 0, 0.18)); }
+    50% { transform: translate3d(8px, -7px, 0) scale(1.024) rotate(0.85deg); filter: drop-shadow(0 -8px 24px rgba(245, 130, 0, 0.48)); }
+  }
+  @keyframes cometRaceOrange {
+    0% { stroke-dashoffset: 680; opacity: 0; }
+    12%, 85% { opacity: 1; }
+    100% { stroke-dashoffset: 0; opacity: 0; }
+  }
+  @keyframes cometRaceBlue {
+    0% { stroke-dashoffset: 960; opacity: 0; }
+    12%, 85% { opacity: 0.95; }
+    100% { stroke-dashoffset: 0; opacity: 0; }
+  }
+  @keyframes rimGlowPulse { 0%, 100% { opacity: 0.15; } 50% { opacity: 0.65; } }
+  @keyframes sheenSweep {
+    0% { transform: translateX(-650px) skewX(-24deg); opacity: 0; }
+    18%, 52% { opacity: 0.85; }
+    72%, 100% { transform: translateX(820px) skewX(-24deg); opacity: 0; }
+  }
+
+  .animate-active .impact-container { animation: stageImpactShake 0.55s cubic-bezier(0.36, 0.07, 0.19, 0.97) 0.92s both; transform-origin: 480px 280px; }
+  .animate-active .shockwave-ellipse { transform-origin: 485px 285px; opacity: 0; animation: shockwaveRing 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.92s forwards; }
+  .animate-active .laser-outline-s { stroke-dasharray: 1650; stroke-dashoffset: 1650; animation: laserOutlineTrace 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.02s forwards; }
+  .animate-active .laser-outline-n { stroke-dasharray: 1650; stroke-dashoffset: 1650; animation: laserOutlineTrace 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.12s forwards; }
+  .animate-active .layer-s { opacity: 0; animation: letterSnapS 0.68s cubic-bezier(0.22, 1, 0.36, 1) 0.28s forwards; transform-origin: 380px 278px; }
+  .animate-active .layer-n { opacity: 0; animation: letterSnapN 0.68s cubic-bezier(0.22, 1, 0.36, 1) 0.38s forwards; transform-origin: 635px 285px; }
+  .animate-active .mask-stroke-blue { stroke-dasharray: 1050; stroke-dashoffset: 1050; animation: swooshBlueDraw 0.72s cubic-bezier(0.16, 1, 0.3, 1) 0.54s forwards; }
+  .animate-active .mask-stroke-orange { stroke-dasharray: 720; stroke-dashoffset: 720; animation: swooshOrangeDraw 0.64s cubic-bezier(0.16, 1, 0.3, 1) 0.78s forwards; }
+  .animate-active .echo-blue { opacity: 0; animation: trailEchoFade 0.65s ease-out 0.62s forwards; }
+  .animate-active .echo-orange { opacity: 0; animation: trailEchoFade 0.62s ease-out 0.84s forwards; }
+  .animate-active .speed-line-blue { stroke-dasharray: 140 520; stroke-dashoffset: 520; opacity: 0; animation: speedLineStreak 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.56s forwards; }
+  .animate-active .speed-line-orange { stroke-dasharray: 110 520; stroke-dashoffset: 520; opacity: 0; animation: speedLineStreak 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.8s forwards; }
+  .animate-active .ambient-s { animation: livingFloatS var(--float-dur, 3.6s) ease-in-out 1.25s infinite; transform-origin: 380px 278px; }
+  .animate-active .ambient-n { animation: livingFloatN var(--float-dur, 3.6s) ease-in-out 1.45s infinite; transform-origin: 635px 285px; }
+  .animate-active .ambient-blue { animation: livingOrbitBlue var(--orbit-dur, 3.2s) ease-in-out 1.35s infinite; transform-origin: 450px 320px; }
+  .animate-active .ambient-orange { animation: livingOrbitOrange var(--orbit-dur, 3.2s) ease-in-out 1.55s infinite; transform-origin: 560px 190px; }
+  .animate-active .comet-orange { stroke-dasharray: 95 680; stroke-dashoffset: 680; opacity: 0; animation: cometRaceOrange var(--comet-dur, 2.4s) cubic-bezier(0.4, 0, 0.2, 1) 1.4s infinite; }
+  .animate-active .comet-blue { stroke-dasharray: 130 960; stroke-dashoffset: 960; opacity: 0; animation: cometRaceBlue var(--comet-blue-dur, 2.9s) cubic-bezier(0.4, 0, 0.2, 1) 1.85s infinite; }
+  .animate-active .rim-pulse { animation: rimGlowPulse 2.8s ease-in-out 1.4s infinite; }
+  .animate-active .sheen-bar { animation: sheenSweep var(--sheen-dur, 3.2s) cubic-bezier(0.4, 0, 0.2, 1) 1.3s infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .animate-active .shockwave-ellipse,
+  .animate-active .laser-outline-s,
+  .animate-active .laser-outline-n,
+  .animate-active .speed-line-blue,
+  .animate-active .speed-line-orange,
+  .animate-active .echo-blue,
+  .animate-active .echo-orange,
+  .animate-active .comet-blue,
+  .animate-active .comet-orange,
+  .animate-active .sheen-bar { display: none !important; }
+  .animate-active .layer-s,
+  .animate-active .layer-n { opacity: 1 !important; animation: none !important; }
+  .animate-active .mask-stroke-blue,
+  .animate-active .mask-stroke-orange { stroke-dashoffset: 0 !important; animation: none !important; }
+  .animate-active .impact-container,
+  .animate-active .ambient-s,
+  .animate-active .ambient-n,
+  .animate-active .ambient-blue,
+  .animate-active .ambient-orange { animation: none !important; }
+}
+</style>
+    <defs>
+            <!-- Primary Royal-to-Navy Vertical Gradient for "S" and "N" -->
+            <linearGradient id="snBlueGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#0d4b9c"></stop>
+              <stop offset="48%" stop-color="#07316e"></stop>
+              <stop offset="100%" stop-color="#031b42"></stop>
+            </linearGradient>
+
+            <!-- Lower Swoosh Diagonal Deep Navy to Royal Blue Gradient -->
+            <linearGradient id="swooshBlueGrad" x1="15%" y1="85%" x2="88%" y2="15%">
+              <stop offset="0%" stop-color="#021433"></stop>
+              <stop offset="42%" stop-color="#042152"></stop>
+              <stop offset="78%" stop-color="#093c85"></stop>
+              <stop offset="100%" stop-color="#0e52ad"></stop>
+            </linearGradient>
+
+            <!-- Upper Orange Crescent Gradient -->
+            <linearGradient id="swooshOrangeGrad" x1="0%" y1="40%" x2="100%" y2="60%">
+              <stop offset="0%" stop-color="#f79400"></stop>
+              <stop offset="55%" stop-color="#f58200"></stop>
+              <stop offset="100%" stop-color="#e36700"></stop>
+            </linearGradient>
+
+            <!-- Racing Comet Flare Gradients -->
+            <linearGradient id="orangeCometGrad" x1="0%" y1="50%" x2="100%" y2="50%">
+              <stop offset="0%" stop-color="#f58200" stop-opacity="0"></stop>
+              <stop offset="65%" stop-color="#ffb703" stop-opacity="0.85"></stop>
+              <stop offset="100%" stop-color="#ffffff" stop-opacity="1"></stop>
+            </linearGradient>
+
+            <linearGradient id="blueCometGrad" x1="0%" y1="80%" x2="100%" y2="20%">
+              <stop offset="0%" stop-color="#0b438c" stop-opacity="0"></stop>
+              <stop offset="65%" stop-color="#38bdf8" stop-opacity="0.85"></stop>
+              <stop offset="100%" stop-color="#ffffff" stop-opacity="1"></stop>
+            </linearGradient>
+
+            <!-- Specular Metallic Sheen Gradient -->
+            <linearGradient id="metallicSheen" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0"></stop>
+              <stop offset="45%" stop-color="#ffffff" stop-opacity="0.38"></stop>
+              <stop offset="50%" stop-color="#ffffff" stop-opacity="0.68"></stop>
+              <stop offset="55%" stop-color="#ffffff" stop-opacity="0.38"></stop>
+              <stop offset="100%" stop-color="#ffffff" stop-opacity="0"></stop>
+            </linearGradient>
+
+            <!-- Neon Glow Filter for Comets & Laser Trace -->
+            <filter id="flareGlow" x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur stdDeviation="4.5" result="blur"></feGaussianBlur>
+              <feMerge>
+                <feMergeNode in="blur"></feMergeNode>
+                <feMergeNode in="SourceGraphic"></feMergeNode>
+              </feMerge>
+            </filter>
+
+            <!-- Stroke Reveal Mask for Lower Blue Swoosh -->
+            <mask id="maskBlueSwoosh">
+              <rect x="0" y="0" width="860" height="520" fill="black"></rect>
+              <path class="mask-stroke-blue" d="M 248 292 C 130 355, 165 445, 345 415 C 515 386, 665 305, 765 210" fill="none" stroke="white" stroke-width="95" stroke-linecap="round"></path>
+            </mask>
+
+            <!-- Stroke Reveal Mask for Upper Orange Swoosh -->
+            <mask id="maskOrangeSwoosh">
+              <rect x="0" y="0" width="860" height="520" fill="black"></rect>
+              <path class="mask-stroke-orange" d="M 355 186 C 510 112, 745 96, 752 172 C 756 212, 710 245, 668 272" fill="none" stroke="white" stroke-width="85" stroke-linecap="round"></path>
+            </mask>
+
+            <!-- Clip Path for Specular Sheen over the entire Logo -->
+            <clipPath id="logoSheenClip">
+              <path d="M 332 195 L 512 195 L 472 232 L 342 232 C 325 232, 319 237, 319 243 C 319 249, 325 253, 342 253 L 434 253 C 486 253, 514 272, 514 303 C 514 338, 481 360, 422 360 L 238 360 L 278 323 L 418 323 C 436 323, 444 317, 444 310 C 444 303, 436 298, 418 298 L 328 298 C 276 298, 250 278, 250 247 C 250 214, 281 195, 332 195 Z"></path>
+              <path d="M 518 218 L 548 195 L 664 278 L 624 305 L 566 263 L 566 330 L 518 362 Z"></path>
+              <path d="M 678 313 L 713 288 L 713 335 L 758 296 L 758 394 L 662 325 Z"></path>
+              <path d="M 248 293 C 194 336, 198 386, 276 394 C 388 406, 566 355, 758 211 L 758 275 C 578 398, 376 446, 244 432 C 145 421, 138 352, 248 293 Z"></path>
+              <path d="M 366 184 C 494 125, 672 103, 735 142 C 776 167, 758 215, 671 267 C 718 216, 725 178, 682 162 C 618 139, 488 152, 366 184 Z"></path>
+            </clipPath>
+          </defs>
+
+          <!-- IMPACT CONTAINER (Applies micro-shake when swooshes lock in) -->
+          <g class="impact-container">
+            <!-- IMPACT SHOCKWAVE ELLIPSE -->
+            <ellipse class="shockwave-ellipse" cx="485" cy="285" rx="290" ry="145" transform="rotate(-14 485 285)" fill="none" stroke="url(#swooshOrangeGrad)" pointer-events="none"></ellipse>
+
+            <!-- ENTRANCE SPEED LINES & MOTION TRAIL ECHOES -->
+            <g pointer-events="none">
+              <path class="speed-line-blue" d="M 215 310 C 125 375, 185 458, 370 426 C 535 396, 675 312, 770 218" fill="none" stroke="#38bdf8" stroke-width="3.5" stroke-linecap="round" filter="url(#flareGlow)"></path>
+              <path class="speed-line-orange" d="M 362 174 C 505 106, 745 92, 758 168" fill="none" stroke="#ff9f1c" stroke-width="3.5" stroke-linecap="round" filter="url(#flareGlow)"></path>
+              <!-- Motion Trail Echoes -->
+              <path class="echo-blue" d="M 248 293 C 194 336, 198 386, 276 394 C 388 406, 566 355, 758 211 L 758 275 C 578 398, 376 446, 244 432 C 145 421, 138 352, 248 293 Z" fill="#38bdf8" opacity="0"></path>
+              <path class="echo-orange" d="M 366 184 C 494 125, 672 103, 735 142 C 776 167, 758 215, 671 267 C 718 216, 725 178, 682 162 C 618 139, 488 152, 366 184 Z" fill="#ffb703" opacity="0"></path>
+            </g>
+
+            <!-- STAGE 1: LASER OUTLINE TRACE -->
+            <g pointer-events="none" filter="url(#flareGlow)">
+              <path class="laser-outline-s" d="M 332 195 L 512 195 L 472 232 L 342 232 C 325 232, 319 237, 319 243 C 319 249, 325 253, 342 253 L 434 253 C 486 253, 514 272, 514 303 C 514 338, 481 360, 422 360 L 238 360 L 278 323 L 418 323 C 436 323, 444 317, 444 310 C 444 303, 436 298, 418 298 L 328 298 C 276 298, 250 278, 250 247 C 250 214, 281 195, 332 195 Z" fill="none" stroke="#38bdf8" stroke-width="3"></path>
+              <path class="laser-outline-n" d="M 518 218 L 548 195 L 664 278 L 624 305 L 566 263 L 566 330 L 518 362 Z M 678 313 L 713 288 L 713 335 L 758 296 L 758 394 L 662 325 Z" fill="none" stroke="#38bdf8" stroke-width="3"></path>
+            </g>
+
+            <!-- LAYER 1: TYPOGRAPHY ("S" and "N") WITH INDEPENDENT LIVING FLOATS -->
+            <g id="layerLetters" class="letters-group" style="transform: translate(0px, 0px);">
+              <!-- Letter "S" -->
+              <g class="ambient-s">
+                <g class="layer-s">
+                  <path id="pathS" d="M 332 195
+                       L 512 195
+                       L 472 232
+                       L 342 232
+                       C 325 232, 319 237, 319 243
+                       C 319 249, 325 253, 342 253
+                       L 434 253
+                       C 486 253, 514 272, 514 303
+                       C 514 338, 481 360, 422 360
+                       L 238 360
+                       L 278 323
+                       L 418 323
+                       C 436 323, 444 317, 444 310
+                       C 444 303, 436 298, 418 298
+                       L 328 298
+                       C 276 298, 250 278, 250 247
+                       C 250 214, 281 195, 332 195 Z" fill="url(#snBlueGrad)"></path>
+                  <!-- Subtle Electric Rim Highlight on S -->
+                  <path class="rim-pulse" d="M 332 196 L 509 196 L 471 231 L 342 231 C 324 231, 318 236, 318 243" fill="none" stroke="#60a5fa" stroke-width="1.6"></path>
+                </g>
+              </g>
+
+              <!-- Letter "N" (Split cleanly around the diagonal lower swoosh path) -->
+              <g class="ambient-n">
+                <g class="layer-n">
+                  <!-- Upper-Left & Diagonal Spine of "N" -->
+                  <path id="pathNUpper" d="M 518 218
+                       L 548 195
+                       L 664 278
+                       L 624 305
+                       L 566 263
+                       L 566 330
+                       L 518 362 Z" fill="url(#snBlueGrad)"></path>
+                  <!-- Lower-Right Vertical & Angled Base of "N" -->
+                  <path id="pathNLower" d="M 678 313
+                       L 713 288
+                       L 713 335
+                       L 758 296
+                       L 758 394
+                       L 662 325 Z" fill="url(#snBlueGrad)"></path>
+                  <!-- Subtle Rim Highlight on N -->
+                  <path class="rim-pulse" d="M 519 218 L 548 196 L 662 278" fill="none" stroke="#60a5fa" stroke-width="1.6"></path>
+                </g>
+              </g>
+            </g>
+
+            <!-- LAYER 2: LOWER BLUE ORBITAL SWOOSH + RACING COMET FLARE -->
+            <g id="layerBlueSwoosh" class="ambient-blue" mask="url(#maskBlueSwoosh)" style="transform: translate(0px, 0px);">
+              <path id="pathBlueSwoosh" d="M 248 293
+                   C 194 336, 198 386, 276 394
+                   C 388 406, 566 355, 758 211
+                   L 758 275
+                   C 578 398, 376 446, 244 432
+                   C 145 421, 138 352, 248 293 Z" fill="url(#swooshBlueGrad)"></path>
+              <!-- Continuous Racing Energy Comet along Lower Blue Arc -->
+              <path class="comet-blue" d="M 225 316 C 165 368, 192 414, 305 416 C 435 418, 605 352, 758 238" fill="none" stroke="url(#blueCometGrad)" stroke-width="5.5" stroke-linecap="round" filter="url(#flareGlow)"></path>
+            </g>
+
+            <!-- LAYER 3: UPPER ORANGE CRESCENT SWOOSH + RACING COMET FLARE -->
+            <g id="layerOrangeSwoosh" class="ambient-orange" mask="url(#maskOrangeSwoosh)" style="transform: translate(0px, 0px);">
+              <path id="pathOrangeSwoosh" d="M 366 184
+                   C 494 125, 672 103, 735 142
+                   C 776 167, 758 215, 671 267
+                   C 718 216, 725 178, 682 162
+                   C 618 139, 488 152, 366 184 Z" fill="url(#swooshOrangeGrad)"></path>
+              <!-- Continuous Racing Energy Comet along Upper Orange Arc -->
+              <path class="comet-orange" d="M 378 179 C 502 124, 678 110, 732 148 C 762 170, 742 212, 682 256" fill="none" stroke="url(#orangeCometGrad)" stroke-width="5.5" stroke-linecap="round" filter="url(#flareGlow)"></path>
+            </g>
+
+            <!-- LAYER 4: SPECULAR METALLIC LIGHT SHEEN OVERLAY -->
+            <g clip-path="url(#logoSheenClip)" pointer-events="none">
+              <rect class="sheen-bar" x="0" y="80" width="150" height="380" fill="url(#metallicSheen)"></rect>
+            </g>
+          </g>
+        </svg>
+

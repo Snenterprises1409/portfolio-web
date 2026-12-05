@@ -37,11 +37,11 @@ Copy `.env.example` to `.env` for local development, then fill in the values. `.
 - `SUPABASE_PUBLISHABLE_KEY`: the Supabase publishable key used by server-side auth and data requests.
 - `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY`: the public project URL and publishable key used by browser-side Supabase features.
 
-- `RESEND_API_KEY`: a Resend API key.
-- `ENQUIRY_FROM_EMAIL`: a sender address on a domain verified in Resend.
-- `ENQUIRY_NOTIFICATION_EMAIL`: optional; defaults to the public contact email in `src/lib/site.ts`.
+- `RESEND_API_KEY`: a server-only Resend sending key. Never add it to browser code or commit it.
+- `ENQUIRY_FROM_EMAIL`: for test mode, use `S.N Enterprises <onboarding@resend.dev>`. A custom sender requires a verified domain.
+- `ENQUIRY_NOTIFICATION_EMAIL`: optional; defaults to the public contact email in `src/lib/site.ts`. While using `onboarding@resend.dev`, Resend only delivers to the address associated with your Resend account.
 
-If the email settings are missing or delivery fails, the enquiry remains saved in Supabase and is still visible in the admin dashboard. Resend sends the notification with an idempotency key to avoid duplicate messages when a submission is retried. If the server key is missing, the form reports that the database configuration is incomplete and the server log records the missing variable name without logging enquiry details.
+If the email settings are missing or delivery fails, the enquiry remains saved in Supabase and is still visible in the admin dashboard. Resend sends the notification with an idempotency key to avoid duplicate messages when a submission is retried, and the notification's reply address is the email entered on the form. If the server key is missing, the enquiry is still saved and the server log records the missing variable name without logging enquiry details. For local Resend account access, run `npx resend-cli@latest login` in your own terminal, then create a sending-only key and place it in your local `.env` or deployment secrets. Do not paste API keys into chat.
 
 ### Deploying on Cloudflare
 
